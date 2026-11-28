@@ -5072,7 +5072,18 @@ function busWheelRing(radius,color,width=0){
 }
 busWheelRing(96,'#111519');busWheelRing(86,'#363a3e',3);
 busWheelRing(75,'#22282d',2);busWheelRing(63,'#0d1115',7);
-busWheelRing(54,'#9a9e9e');busWheelRing(46,'#6d7477',4);
+// Recessed steel wheel ventilation holes and directional rim shading.
+busWheelRing(54,'#9a9e9e');
+const rimShade=busWheelCtx.createLinearGradient(0,wheelCy-54,0,wheelCy+54);
+rimShade.addColorStop(0,'#c3c7c6');rimShade.addColorStop(.48,'#777e80');rimShade.addColorStop(1,'#a6aaa8');
+busWheelCtx.fillStyle=rimShade;busWheelCtx.beginPath();busWheelCtx.arc(wheelCx,wheelCy,53,0,Math.PI*2);busWheelCtx.fill();
+busWheelRing(46,'#6d7477',2);
+for(let n=0;n<8;n++){
+ const a=n*Math.PI/4;
+ busWheelCtx.save();busWheelCtx.translate(wheelCx+43*Math.cos(a),wheelCy+43*Math.sin(a));busWheelCtx.rotate(a);
+ busWheelCtx.fillStyle='#272c30';busWheelCtx.beginPath();busWheelCtx.ellipse(0,0,5,8,0,0,Math.PI*2);busWheelCtx.fill();
+ busWheelCtx.strokeStyle='#b0b4b2';busWheelCtx.lineWidth=1;busWheelCtx.beginPath();busWheelCtx.ellipse(0,0,5,8,0,.1,Math.PI);busWheelCtx.stroke();busWheelCtx.restore();
+}
 busWheelRing(36,'#b0b5b2');busWheelRing(24,'#777e82',4);
 busWheelRing(17,'#454b4e');
 for(let n=0;n<6;n++){
