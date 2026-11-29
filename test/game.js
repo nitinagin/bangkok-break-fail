@@ -5234,7 +5234,19 @@ function makeBus(variant='red'){
  frontFascia.position.set(0,1.12,2.854);part(g,frontFascia);
  const busHeadlampLenses=new THREE.Mesh(busHeadlampLensPane,busHeadlampLensMaterial);
  busHeadlampLenses.position.set(0,.98,2.995);part(g,busHeadlampLenses);
- part(g,cube(2.64,.22,.18,busDark,0,.55,2.79));
+ // Swept bumper corners follow the bus body instead of a rectangular bar.
+ const bumperOutline=new THREE.Shape();
+ bumperOutline.moveTo(-1.32,-.09);
+ bumperOutline.lineTo(1.32,-.09);
+ bumperOutline.quadraticCurveTo(1.32,.09,1.12,.09);
+ bumperOutline.lineTo(-1.12,.09);
+ bumperOutline.quadraticCurveTo(-1.32,.09,-1.32,-.09);
+ bumperOutline.closePath();
+ const bumperGeometry=new THREE.ExtrudeGeometry(bumperOutline,{depth:.22,bevelEnabled:false,curveSegments:3,steps:1});
+ bumperGeometry.rotateX(Math.PI/2);
+ const frontBumper=new THREE.Mesh(bumperGeometry,busDark);
+ frontBumper.position.set(0,.66,2.79);
+ part(g,frontBumper);
  for(const side of [-1,1]){
   part(g,ball(.18,busLamp,side*.97,.98,2.81));
   part(g,cube(.24,.15,.11,M.gold,side*1.14,1.49,2.79));
