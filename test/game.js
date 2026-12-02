@@ -10545,7 +10545,9 @@ renderer.render(scene,camera);
   perfFrames++;
   if(perfFrames>=90){
    const fps=perfFrames*1000/Math.max(1,t-perfStart);
-   const next=fps<25?Math.max(.82,mobilePixelRatio-.12):fps>29.3?Math.min(1.2,mobilePixelRatio+.04):mobilePixelRatio;
+   const nativeCap=Math.min(devicePixelRatio||1,1.05);
+   const floor=Math.min(.75,nativeCap);
+   const next=fps<25?Math.max(floor,mobilePixelRatio-.12):fps>29.3?Math.min(nativeCap,mobilePixelRatio+.04):mobilePixelRatio;
    if(Math.abs(next-mobilePixelRatio)>.015){mobilePixelRatio=next;renderer.setPixelRatio(mobilePixelRatio)}
    perfFrames=0;perfStart=t;
   }
