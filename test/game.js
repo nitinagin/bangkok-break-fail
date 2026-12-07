@@ -5156,6 +5156,15 @@ busRoofGeometry.translate(0,0,-2.69);
 const busWiperGeometry=new THREE.BoxGeometry(1.04,.035,.035);
 // Shared static roof vent geometry avoids duplicate GPU buffers per spawned bus.
 const roofVentGeometry=new THREE.BoxGeometry(.68,.065,.48);
+const bumperOutline=new THREE.Shape();
+ bumperOutline.moveTo(-1.32,-.09);
+ bumperOutline.lineTo(1.32,-.09);
+ bumperOutline.quadraticCurveTo(1.32,.09,1.12,.09);
+ bumperOutline.lineTo(-1.12,.09);
+ bumperOutline.quadraticCurveTo(-1.32,.09,-1.32,-.09);
+ bumperOutline.closePath();
+ const busBumperGeometry=new THREE.ExtrudeGeometry(bumperOutline,{depth:.22,bevelEnabled:false,curveSegments:3,steps:1});
+ busBumperGeometry.rotateX(Math.PI/2);
 function makeBus(variant='red'){
  const g=new THREE.Group(),blue=variant==='blue',main=blue?busCream:busRed,trim=blue?busBlue:busCream,accent=blue?busYellow:busGreen;
  const body=new THREE.Mesh(busBodyGeometry,main);
@@ -5240,16 +5249,7 @@ function makeBus(variant='red'){
  const busHeadlampLenses=new THREE.Mesh(busHeadlampLensPane,busHeadlampLensMaterial);
  busHeadlampLenses.position.set(0,.98,2.995);part(g,busHeadlampLenses);
  // Swept bumper corners follow the bus body instead of a rectangular bar.
- const bumperOutline=new THREE.Shape();
- bumperOutline.moveTo(-1.32,-.09);
- bumperOutline.lineTo(1.32,-.09);
- bumperOutline.quadraticCurveTo(1.32,.09,1.12,.09);
- bumperOutline.lineTo(-1.12,.09);
- bumperOutline.quadraticCurveTo(-1.32,.09,-1.32,-.09);
- bumperOutline.closePath();
- const bumperGeometry=new THREE.ExtrudeGeometry(bumperOutline,{depth:.22,bevelEnabled:false,curveSegments:3,steps:1});
- bumperGeometry.rotateX(Math.PI/2);
- const frontBumper=new THREE.Mesh(bumperGeometry,busDark);
+ const frontBumper=new THREE.Mesh(busBumperGeometry,busDark);
  frontBumper.position.set(0,.66,2.79);
  part(g,frontBumper);
  for(const side of [-1,1]){
