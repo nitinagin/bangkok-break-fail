@@ -4339,7 +4339,10 @@ new GLTFLoader().load(TUKTUK_GLB,glb=>{
    }
   });
   raw.updateMatrixWorld(true);
-  const box=new THREE.Box3().setFromObject(raw),sz=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+  // Precise vertex bounds avoid inflated rotated mesh AABBs, which can make
+  // the real tuk-tuk appear undersized or float above the road after normalization.
+  // This runs once, after the geometry budget check, not in the render loop.
+  const box=new THREE.Box3().setFromObject(raw,true),sz=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   if(!Number.isFinite(sz.x)||!Number.isFinite(sz.y)||!Number.isFinite(sz.z)||Math.min(sz.x,sz.y,sz.z)<=.001)throw Error('invalid vehicle bounds');
   raw.position.sub(center);raw.position.y+=sz.y/2;
   // Normalize the longest horizontal dimension to the road's Z axis.
