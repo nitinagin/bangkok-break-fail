@@ -6346,10 +6346,7 @@ function makeTukTuk(){
   g.add(waistRail);
   // One shared atlas-mapped PBR wheel per side: tread, sidewall, steel rim and lug nuts.
   // Reuses the taxi/bus wheel geometry and material without extra textures or draw calls.
-  const wheel=new THREE.Mesh(busWheelGeometry,busWheelMaterial);
-  wheel.rotation.z=Math.PI/2;
-  wheel.scale.set(.37/.48,.19/.21,.37/.48);
-  wheel.position.set(side*.81,.42,-.96);g.add(wheel);
+  // Rear wheels are batched with the front wheel below.
   rod(g,[side*.73,1.27,-1.23],[side*.76,2.35,-1.21],.032,tukTrim);
   rod(g,[side*.74,1.32,.58],[side*.77,2.36,.7],.032,tukTrim);
   // Handlebar mirrors project beyond the narrow front cab.
@@ -6426,10 +6423,23 @@ function makeTukTuk(){
  serviceHatches.computeBoundingSphere();
  g.add(serviceHatches);
  // Single front wheel shares the same PBR tyre/rim atlas as both rear wheels.
- const frontWheel=new THREE.Mesh(busWheelGeometry,busWheelMaterial);
- frontWheel.rotation.z=Math.PI/2;
- frontWheel.scale.set(.37/.48,1,.37/.48);
- frontWheel.position.set(0,.4,1.41);g.add(frontWheel);
+ const tukWheels=new THREE.InstancedMesh(busWheelGeometry,busWheelMaterial,3);
+ const wheelPose=new THREE.Object3D();
+ wheelPose.rotation.z=Math.PI/2;
+ for(const [i,side] of [-1,1].entries()){
+  wheelPose.scale.set(.37/.48,.19/.21,.37/.48);
+  wheelPose.position.set(side*.81,.42,-.96);
+  wheelPose.updateMatrix();
+  tukWheels.setMatrixAt(i,wheelPose.matrix);
+ }
+ wheelPose.scale.set(.37/.48,1,.37/.48);
+ wheelPose.position.set(0,.4,1.41);
+ wheelPose.updateMatrix();
+ tukWheels.setMatrixAt(2,wheelPose.matrix);
+ tukWheels.instanceMatrix.needsUpdate=true;
+ tukWheels.computeBoundingSphere();
+ tukWheels.name='bangkok-tuktuk-instanced-pbr-wheels';
+ g.add(tukWheels);
  // Pressed-steel wheel arches replace the flattened toy-like front fender.
  // Rolled edges follow the tyres; 14 arc segments keep the fallback mobile-safe.
  // Rear arches share one instanced draw call and the existing PBR paint.
