@@ -5154,6 +5154,8 @@ const busRoofGeometry=new THREE.ExtrudeGeometry(busRoofProfile,{
 });
 busRoofGeometry.translate(0,0,-2.69);
 const busWiperGeometry=new THREE.BoxGeometry(1.04,.035,.035);
+// Shared static roof vent geometry avoids duplicate GPU buffers per spawned bus.
+const roofVentGeometry=new THREE.BoxGeometry(.68,.065,.48);
 function makeBus(variant='red'){
  const g=new THREE.Group(),blue=variant==='blue',main=blue?busCream:busRed,trim=blue?busBlue:busCream,accent=blue?busYellow:busGreen;
  const body=new THREE.Mesh(busBodyGeometry,main);
@@ -5161,7 +5163,7 @@ function makeBus(variant='red'){
  part(g,new THREE.Mesh(busRoofGeometry,blue?busBlue:busRed));
  // Two low-profile pressed-metal roof ventilators give the bus a believable
  // silhouette. One shared instanced draw call, no new textures or lighting.
- const roofVentGeometry=new THREE.BoxGeometry(.68,.065,.48);
+
  const roofVents=new THREE.InstancedMesh(roofVentGeometry,busDark,2);
  const roofVentPose=new THREE.Object3D();
  for(let vent=0;vent<2;vent++){
