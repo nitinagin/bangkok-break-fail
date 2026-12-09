@@ -1216,6 +1216,17 @@ const signMaterials=[mat(0xff267a),mat(0x086bd8),mat(0x1cbf7a)];function makeYao
   ctx.font='bold 37px "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif';
   ctx.fillStyle=color;
   ctx.fillText(['唐人街','金行','中餐厅'][index],256,190,430);
+  // Small vertical side placards add believable Chinatown wayfinding without new meshes.
+  // They are baked into the existing atlas, preserving the three-texture mobile budget.
+  ctx.save();
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='bold 17px "Noto Sans Thai","PingFang SC",sans-serif';
+  ctx.fillStyle='rgba(255,247,229,.92)';
+  ctx.shadowColor=color;ctx.shadowBlur=7;
+  const sideCopy=[['金','行','เยาวราช'],['福','金','ทอง'],['食','馆','อาหาร']][index];
+  sideCopy.forEach((glyph,row)=>ctx.fillText(glyph,47,124+row*22));
+  sideCopy.forEach((glyph,row)=>ctx.fillText(glyph,465,124+row*22));
+  ctx.restore();
   ctx.shadowBlur=0;
  };
  paint();
