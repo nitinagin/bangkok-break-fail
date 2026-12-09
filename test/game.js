@@ -5596,11 +5596,17 @@ function makeTaxi(){
   // Swept sedan lamp housings follow the front/rear fascia instead of rectangular blocks.
   // Same two meshes per side, with shallow bevels and outward-facing lens surfaces.
   for(const rear of [false,true]){
-   const shape=new THREE.Shape();
-   const points=rear?[[-.15,-.065],[.15,-.045],[.16,.045],[-.12,.075]]:[[-.19,-.055],[.17,-.065],[.19,.065],[-.13,.035]];
-   points.forEach(([x,y],i)=>i?shape.lineTo(x*side*(rear?-1:1),y):shape.moveTo(x*side*(rear?-1:1),y));
-   shape.closePath();
-   const lens=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.045,steps:1,bevelEnabled:true,bevelThickness:.009,bevelSize:.009,bevelSegments:1,curveSegments:1}),rear?taxiBrakeLens:taxiLight);
+   // Reuse the four handed lamp geometries across all spawned taxis.
+   const lampKey=(rear?2:0)+(side===1?1:0);
+   const lampCache=makeTaxi.lampGeometryCache||(makeTaxi.lampGeometryCache=[]);
+   if(!lampCache[lampKey]){
+    const shape=new THREE.Shape();
+    const points=rear?[[-.15,-.065],[.15,-.045],[.16,.045],[-.12,.075]]:[[-.19,-.055],[.17,-.065],[.19,.065],[-.13,.035]];
+    points.forEach(([x,y],i)=>i?shape.lineTo(x*side*(rear?-1:1),y):shape.moveTo(x*side*(rear?-1:1),y));
+    shape.closePath();
+    lampCache[lampKey]=new THREE.ExtrudeGeometry(shape,{depth:.045,steps:1,bevelEnabled:true,bevelThickness:.009,bevelSize:.009,bevelSegments:1,curveSegments:1});
+   }
+   const lens=new THREE.Mesh(lampCache[lampKey],rear?taxiBrakeLens:taxiLight);
    lens.position.set(side*(rear?.73:.71),rear?.97:.99,rear?-1.75:1.76);
    if(rear)lens.rotation.y=Math.PI;
    g.add(lens);
