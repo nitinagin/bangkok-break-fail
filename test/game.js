@@ -5375,6 +5375,10 @@ const taxiBrakeLens=new THREE.MeshStandardMaterial({color:0xb52431,emissive:0x4b
 const taxiPlateCanvas=document.createElement('canvas');taxiPlateCanvas.width=256;taxiPlateCanvas.height=128;
 const taxiPlateCtx=taxiPlateCanvas.getContext('2d');
 taxiPlateCtx.fillStyle='#f3f0df';taxiPlateCtx.fillRect(0,0,256,128);
+// Thai plate header stripe: blue field with a tiny tricolor flag, baked into the shared atlas.
+taxiPlateCtx.fillStyle='#173d73';taxiPlateCtx.fillRect(10,10,236,24);
+taxiPlateCtx.fillStyle='#ffffff';taxiPlateCtx.fillRect(18,14,20,4);taxiPlateCtx.fillRect(18,20,20,4);
+taxiPlateCtx.fillStyle='#d23b43';taxiPlateCtx.fillRect(18,18,20,2);
 taxiPlateCtx.strokeStyle='#2b3436';taxiPlateCtx.lineWidth=5;taxiPlateCtx.strokeRect(4,4,248,120);
 taxiPlateCtx.fillStyle='#151d21';taxiPlateCtx.textAlign='center';
 taxiPlateCtx.font='bold 58px sans-serif';taxiPlateCtx.fillText('กท 4821',128,73);
