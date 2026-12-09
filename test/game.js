@@ -5593,8 +5593,18 @@ function makeTaxi(){
   mirrorGlass.rotation.y=side*.12;
   mirrorGlass.scale.set(.015,.076,.19);
   g.add(mirrorGlass);
-  part(g,cube(.34,.16,.075,taxiLight,side*.71,.99,1.76));
-  part(g,cube(.3,.16,.075,taxiBrakeLens,side*.73,.97,-1.75));
+  // Swept sedan lamp housings follow the front/rear fascia instead of rectangular blocks.
+  // Same two meshes per side, with shallow bevels and outward-facing lens surfaces.
+  for(const rear of [false,true]){
+   const shape=new THREE.Shape();
+   const points=rear?[[-.15,-.065],[.15,-.045],[.16,.045],[-.12,.075]]:[[-.19,-.055],[.17,-.065],[.19,.065],[-.13,.035]];
+   points.forEach(([x,y],i)=>i?shape.lineTo(x*side*(rear?-1:1),y):shape.moveTo(x*side*(rear?-1:1),y));
+   shape.closePath();
+   const lens=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.045,steps:1,bevelEnabled:true,bevelThickness:.009,bevelSize:.009,bevelSegments:1,curveSegments:1}),rear?taxiBrakeLens:taxiLight);
+   lens.position.set(side*(rear?.73:.71),rear?.97:.99,rear?-1.75:1.76);
+   if(rear)lens.rotation.y=Math.PI;
+   g.add(lens);
+  }
  }
  // One instanced draw call for both lower-door decals; near-field LOD only.
  // Planes face outwards on each side, with identical readable local UVs.
