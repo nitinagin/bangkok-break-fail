@@ -5495,7 +5495,7 @@ taxiRoofSignCtx.fillStyle='#f5f1df';taxiRoofSignCtx.fillRect(0,0,256,96);
 taxiRoofSignCtx.strokeStyle='#aa252c';taxiRoofSignCtx.lineWidth=5;taxiRoofSignCtx.strokeRect(5,5,246,86);
 taxiRoofSignCtx.fillStyle='#b21f28';taxiRoofSignCtx.textAlign='center';taxiRoofSignCtx.textBaseline='middle';
 taxiRoofSignCtx.font='bold 48px Arial, sans-serif';taxiRoofSignCtx.fillText('TAXI',128,33);
-taxiRoofSignCtx.font='bold 29px Arial, sans-serif';taxiRoofSignCtx.fillText('METER',128,73);
+taxiRoofSignCtx.font='bold 29px Arial, sans-serif';taxiRoofSignCtx.fillText('METER',128,73);taxiRoofSignCtx.font='bold 18px Arial, sans-serif';taxiRoofSignCtx.fillText('แท็กซี่มิเตอร์',128,89);
 const taxiRoofSignTexture=new THREE.CanvasTexture(taxiRoofSignCanvas);taxiRoofSignTexture.colorSpace=THREE.SRGBColorSpace;
 const taxiRoofSignMaterial=new THREE.MeshStandardMaterial({map:taxiRoofSignTexture,emissive:0x5b352b,emissiveIntensity:.22,roughness:.47,metalness:0,side:THREE.DoubleSide});
 const taxiRoofSignGeometry=new THREE.PlaneGeometry(.55,.205);
