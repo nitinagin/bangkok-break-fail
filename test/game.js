@@ -4889,6 +4889,7 @@ function makeBusRouteMaterial(route){
   }
  }
  ctx.fillStyle='#d7ad61';ctx.fillRect(12,69,232,1);
+ ctx.fillStyle='#ffd88a';ctx.font='bold 12px sans-serif';ctx.textAlign='left';ctx.fillText('สาย '+route,14,19);ctx.textAlign='center';
  ctx.fillStyle='#ffce75';ctx.font='bold 17px sans-serif';
  ctx.fillText(route==='203'?'เยาวราช':'ปากคลองตลาด',128,82);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
