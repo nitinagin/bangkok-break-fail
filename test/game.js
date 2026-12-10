@@ -11,7 +11,8 @@ const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);let mobilePix
 // a portrait-sized backbuffer; this preserves sharp UI while avoiding a sudden
 // GPU cost spike on orientation change.
 function applyViewportQuality(){
- mobilePixelRatio=Math.min(devicePixelRatio||1,mobile?1.05:1.25);
+ const phoneCap=innerWidth<=430?1:1.05;
+ mobilePixelRatio=Math.min(devicePixelRatio||1,mobile?phoneCap:1.25);
  renderer.setPixelRatio(mobilePixelRatio);
  renderer.setSize(innerWidth,innerHeight,false);
 }
