@@ -4890,7 +4890,7 @@ function makeBusRouteMaterial(route){
  }
  ctx.fillStyle='#d7ad61';ctx.fillRect(12,69,232,1);
  ctx.fillStyle='#ffce75';ctx.font='bold 17px sans-serif';
- ctx.fillText(route==='203'?'เยาวราช':'กรุงเทพฯ',128,82);
+ ctx.fillText(route==='203'?'เยาวราช':'ปากคลองตลาด',128,82);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
  return new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide});
 }
