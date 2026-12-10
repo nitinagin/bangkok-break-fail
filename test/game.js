@@ -8002,7 +8002,8 @@ function finish(){
  overlay.style.display='grid';
  $('again').onclick=()=>{reset();startMusic()};
 }
-function sound(freq=240,duration=.12,type='square'){if(!soundOn)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),gain=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,audio.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(55,freq*.55),audio.currentTime+duration);gain.gain.setValueAtTime(.075,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(gain);gain.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function ensureAudioContext(){try{if(!audio){const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)return null;audio=new AudioCtor()}if(audio.state==='suspended')audio.resume().catch(()=>{});return audio}catch(e){return null}}
+function sound(freq=240,duration=.12,type='square'){if(!soundOn)return;const ctx=ensureAudioContext();if(!ctx)return;try{const o=ctx.createOscillator(),gain=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(55,freq*.55),ctx.currentTime+duration);gain.gain.setValueAtTime(.075,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(gain);gain.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration)}catch(e){}}
 // Original Bangkok night-drive soundtrack (WebAudio, no external assets).
 let musicBus=null,musicNext=0,musicStep=0;
 const musicNotes=[110,0,164.81,0,146.83,0,196,0,110,0,220,0,146.83,0,164.81,0];
@@ -8030,7 +8031,8 @@ function updateMusic(){
 }
 function startMusic(){
  if(!soundOn)return;
- try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});musicNext=0;musicStep=0;if(musicBus)musicBus.gain.value=.65;/* Prime an audible beat inside the user gesture for iOS Safari. */if(!musicBus){musicBus=audio.createGain();musicBus.gain.value=.65;musicBus.connect(audio.destination);}musicTone(110,audio.currentTime+.035,.28,.38,'sawtooth');musicTone(65,audio.currentTime+.035,.2,.5,'sine');}catch(e){}
+ const ctx=ensureAudioContext();if(!ctx)return;
+ try{musicNext=0;musicStep=0;if(musicBus)musicBus.gain.value=.65;/* Prime an audible beat inside the user gesture for iOS Safari. */if(!musicBus){musicBus=ctx.createGain();musicBus.gain.value=.65;musicBus.connect(ctx.destination);}musicTone(110,ctx.currentTime+.035,.28,.38,'sawtooth');musicTone(65,ctx.currentTime+.035,.2,.5,'sine');}catch(e){}
 }
 // 8000-point stage: Chatuchak (JJ Market) craft, vintage and plant stalls.
 // Lightweight geometry keeps the center road playable for tilt steering.
