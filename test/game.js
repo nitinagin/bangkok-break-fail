@@ -273,6 +273,8 @@ wetRoadRoughnessTexture.repeat.set(2,26);
  }
  wetRoadNormalCtx.putImageData(wetRoadNormalPixels,0,0);
  const wetRoadNormalTexture=new THREE.CanvasTexture(wetRoadNormalCanvas);
+ // Tangent-space normals are linear data, not display colors; keep the bump response stable.
+ wetRoadNormalTexture.colorSpace=THREE.NoColorSpace;
  wetRoadNormalTexture.wrapS=wetRoadNormalTexture.wrapT=THREE.RepeatWrapping;
  wetRoadNormalTexture.repeat.set(2,26);
  wetRoadNormalTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
