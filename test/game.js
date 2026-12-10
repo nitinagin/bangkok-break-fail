@@ -8032,7 +8032,7 @@ function updateMusic(){
 function startMusic(){
  if(!soundOn)return;
  const ctx=ensureAudioContext();if(!ctx)return;
- try{musicNext=0;musicStep=0;if(musicBus)musicBus.gain.value=.65;/* Prime an audible beat inside the user gesture for iOS Safari. */if(!musicBus){musicBus=ctx.createGain();musicBus.gain.value=.65;musicBus.connect(ctx.destination);}musicTone(110,ctx.currentTime+.035,.28,.38,'sawtooth');musicTone(65,ctx.currentTime+.035,.2,.5,'sine');}catch(e){}
+ try{musicNext=0;musicStep=0;if(!musicBus){musicBus=ctx.createGain();musicBus.connect(ctx.destination);}musicBus.gain.cancelScheduledValues(ctx.currentTime);musicBus.gain.setValueAtTime(.65,ctx.currentTime);/* Prime an audible beat inside the user gesture for iOS Safari. */musicTone(110,ctx.currentTime+.035,.28,.38,'sawtooth');musicTone(65,ctx.currentTime+.035,.2,.5,'sine');}catch(e){}
 }
 // 8000-point stage: Chatuchak (JJ Market) craft, vintage and plant stalls.
 // Lightweight geometry keeps the center road playable for tilt steering.
