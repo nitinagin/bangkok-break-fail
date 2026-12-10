@@ -4860,6 +4860,15 @@ function makeBusSideGlazing(blue){
  ctx.fillStyle='rgba(18,24,28,.62)';ctx.fillRect(395,106,100,13);
  ctx.fillStyle=blue?'#bfe8ff':'#ffe0a0';ctx.font='bold 9px sans-serif';ctx.textAlign='right';
  ctx.fillText(blue?'BMTA':'CITY BUS',486,116);
+ // Side-panel Bangkok fleet livery: two thin paint bands and a compact fleet badge
+ // baked into the shared atlas. This gives buses a readable real-world silhouette
+ // without adding meshes, materials, lights or per-frame work.
+ ctx.fillStyle=blue?'rgba(55,129,179,.94)':'rgba(161,57,48,.94)';ctx.fillRect(0,128,w,7);
+ ctx.fillStyle=blue?'rgba(203,231,244,.78)':'rgba(247,222,171,.78)';ctx.fillRect(0,136,w,3);
+ ctx.fillStyle='rgba(12,18,22,.84)';ctx.fillRect(350,80,136,20);
+ ctx.strokeStyle=blue?'rgba(168,218,244,.82)':'rgba(255,219,160,.78)';ctx.lineWidth=1;ctx.strokeRect(351,81,134,18);
+ ctx.fillStyle=blue?'#c9eaff':'#ffe2a7';ctx.font='bold 10px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText(blue?'BANGKOK TRANSIT':'CITY FLEET',418,90);
  // Fine gasket trim and weathered lower sill.
  ctx.fillStyle=blue?'#2a6790':'#7d3a36';ctx.fillRect(0,121,w,5);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
