@@ -12,7 +12,10 @@ const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);let mobilePix
 // GPU cost spike on orientation change.
 function applyViewportQuality(){
  const phoneCap=innerWidth<=430?1:1.05;
- mobilePixelRatio=Math.min(devicePixelRatio||1,mobile?phoneCap:1.25);
+ // Older phones benefit more from a stable backbuffer than from extra DPR.
+ // Use the browser's memory hint when available; keep the normal cap otherwise.
+ const memoryCap=(mobile&&navigator.deviceMemory&&navigator.deviceMemory<=2)?0.9:phoneCap;
+ mobilePixelRatio=Math.min(devicePixelRatio||1,mobile?memoryCap:1.25);
  renderer.setPixelRatio(mobilePixelRatio);
  renderer.setSize(innerWidth,innerHeight,false);
 }
