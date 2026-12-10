@@ -231,6 +231,8 @@ for(let i=0;i<180;i++){
  wetRoadRoughnessCtx.fillRect(px,py,1+(i%3),1+(i%2));
 }
 const wetRoadRoughnessTexture=new THREE.CanvasTexture(wetRoadRoughnessCanvas);
+// Roughness is linear data, never color-managed as sRGB; keep PBR response stable across renderers.
+wetRoadRoughnessTexture.colorSpace=THREE.NoColorSpace;
 wetRoadRoughnessTexture.wrapS=wetRoadRoughnessTexture.wrapT=THREE.RepeatWrapping;
 wetRoadRoughnessTexture.repeat.set(2,26);
 
