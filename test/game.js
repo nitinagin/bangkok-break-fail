@@ -4852,6 +4852,14 @@ function makeBusSideGlazing(blue){
   ctx.fillStyle='rgba(202,196,172,.19)';
   for(let k=0;k<9;k++){const xx=x+((k*31+i*17)%85),yy=12+((k*29+i*13)%99);ctx.fillRect(xx,yy,2,1);}
  }
+ // Bangkok fleet livery: a restrained Thai route-family label is baked into the shared side-window atlas.
+ // This adds visible identity without new meshes, materials, lights or per-frame work.
+ ctx.fillStyle=blue?'rgba(215,235,247,.86)':'rgba(244,231,192,.86)';
+ ctx.font='bold 11px "Noto Sans Thai",Tahoma,sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+ ctx.fillText(blue?'องค์การขนส่งกรุงเทพฯ':'รถร่วมบริการ',14,118);
+ ctx.fillStyle='rgba(18,24,28,.62)';ctx.fillRect(395,106,100,13);
+ ctx.fillStyle=blue?'#bfe8ff':'#ffe0a0';ctx.font='bold 9px sans-serif';ctx.textAlign='right';
+ ctx.fillText(blue?'BMTA':'CITY BUS',486,116);
  // Fine gasket trim and weathered lower sill.
  ctx.fillStyle=blue?'#2a6790':'#7d3a36';ctx.fillRect(0,121,w,5);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
