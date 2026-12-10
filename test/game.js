@@ -485,6 +485,8 @@ for(let y=0;y<256;y++)for(let x=0;x<256;x++){
 }
 en.putImageData(enImage,0,0);
 const expresswayNormalTexture=new THREE.CanvasTexture(expresswayNormalCanvas);
+// Normal maps are linear tangent-space data, not display colors.
+expresswayNormalTexture.colorSpace=THREE.NoColorSpace;
 expresswayNormalTexture.wrapS=expresswayNormalTexture.wrapT=THREE.RepeatWrapping;
 expresswayNormalTexture.repeat.set(1,18);
 const expresswayRoadTexture=new THREE.CanvasTexture(expresswayRoadCanvas);
@@ -492,6 +494,8 @@ expresswayRoadTexture.colorSpace=THREE.SRGBColorSpace;
 expresswayRoadTexture.wrapS=expresswayRoadTexture.wrapT=THREE.RepeatWrapping;
 expresswayRoadTexture.repeat.set(1,18);
 const expresswayRoughnessTexture=new THREE.CanvasTexture(expresswayRoughCanvas);
+// Roughness is linear scalar data; prevent sRGB decoding from flattening wet-road response.
+expresswayRoughnessTexture.colorSpace=THREE.NoColorSpace;
 expresswayRoughnessTexture.wrapS=expresswayRoughnessTexture.wrapT=THREE.RepeatWrapping;
 expresswayRoughnessTexture.repeat.set(1,18);
 const expresswayAsphalt=new THREE.MeshStandardMaterial({
@@ -599,6 +603,9 @@ darkRoadPbrNormalCtx.putImageData(darkRoadPbrNormalPixels,0,0);
 darkRoadPbrRoughCtx.putImageData(darkRoadPbrRoughPixels,0,0);
 const darkRoadNormalTexture=new THREE.CanvasTexture(darkRoadPbrNormalCanvas);
 const darkRoadRoughnessTexture=new THREE.CanvasTexture(darkRoadPbrRoughCanvas);
+// Dark Road PBR maps are data textures; keep them linear for stable headlight shading.
+darkRoadNormalTexture.colorSpace=THREE.NoColorSpace;
+darkRoadRoughnessTexture.colorSpace=THREE.NoColorSpace;
 for(const texture of [darkRoadNormalTexture,darkRoadRoughnessTexture]){
  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
  texture.repeat.copy(darkRoadTexture.repeat);
