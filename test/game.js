@@ -56,13 +56,14 @@ darkDustTexture.colorSpace=THREE.SRGBColorSpace;
 const lowPowerMobile=mobile&&((navigator.connection&&navigator.connection.saveData)||navigator.deviceMemory&&navigator.deviceMemory<=2);
 const darkDustCount=mobile?(lowPowerMobile?20:36):60;
 let darkDustBudget=darkDustCount;
+let darkDustPerfScale=1;
 const reducedMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
 function updateDarkDustBudget(){
  const compactPortrait=mobile&&innerWidth<=430&&innerHeight>innerWidth;
  const compactLandscape=mobile&&innerHeight<=430&&innerWidth>innerHeight;
  const motionScale=reducedMotionQuery.matches?.5:1;
  const baseBudget=compactPortrait?(lowPowerMobile?12:20):compactLandscape?(lowPowerMobile?16:28):darkDustCount;
- darkDustBudget=Math.max(8,Math.round(baseBudget*motionScale));
+ darkDustBudget=Math.max(8,Math.round(baseBudget*motionScale*darkDustPerfScale));
 }
 updateDarkDustBudget();
 if(reducedMotionQuery.addEventListener)reducedMotionQuery.addEventListener('change',updateDarkDustBudget);
@@ -10666,6 +10667,10 @@ renderer.render(scene,camera);
    const floor=Math.min(.75,nativeCap);
    const next=fps<25?Math.max(floor,mobilePixelRatio-.12):fps>29.3?Math.min(nativeCap,mobilePixelRatio+.04):mobilePixelRatio;
    if(Math.abs(next-mobilePixelRatio)>.015){mobilePixelRatio=next;renderer.setPixelRatio(mobilePixelRatio)}
+   // Couple dust density to sustained FPS with hysteresis; keep a minimum atmosphere.
+   const dustTarget=fps<24?.55:fps>31?1:darkDustPerfScale;
+   const dustStep=dustTarget<darkDustPerfScale?-.12:.06;
+   if(dustTarget!==darkDustPerfScale){darkDustPerfScale=THREE.MathUtils.clamp(darkDustPerfScale+dustStep,.5,1);updateDarkDustBudget()}
    perfFrames=0;perfStart=t;
   }
  }else{perfFrames=0;perfStart=0}
