@@ -4410,7 +4410,25 @@ new GLTFLoader().load(TUKTUK_GLB,glb=>{
   console.info('Tuk-tuk axis aligned', {lengthAlongX, width, longitudinal});
   for(const child of car.children){if(child!==holder)child.visible=false}
   console.info('V0.9 real tuk-tuk loaded');
- }catch(e){console.warn('Vehicle GLB invalid; fallback retained',e)}
+ }catch(e){
+  // This loader owns the rejected scene; never dispose the procedural fallback.
+  // Deduplicate shared glTF resources before releasing them.
+  if(!realTukTuk){
+   const geometries=new Set(),materials=new Set(),textures=new Set();
+   glb.scene.traverse(o=>{
+    if(o.geometry)geometries.add(o.geometry);
+    for(const mat of (Array.isArray(o.material)?o.material:[o.material])){
+     if(!mat)continue;
+     materials.add(mat);
+     for(const value of Object.values(mat))if(value?.isTexture)textures.add(value);
+    }
+   });
+   for(const texture of textures)texture.dispose();
+   for(const material of materials)material.dispose();
+   for(const geometry of geometries)geometry.dispose();
+  }
+  console.warn('Vehicle GLB invalid; fallback retained',e)
+ }
 },undefined,e=>console.warn('Vehicle GLB unavailable; fallback retained',e));
 }
 const hazards=[];
