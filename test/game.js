@@ -56,12 +56,17 @@ darkDustTexture.colorSpace=THREE.SRGBColorSpace;
 const lowPowerMobile=mobile&&((navigator.connection&&navigator.connection.saveData)||navigator.deviceMemory&&navigator.deviceMemory<=2);
 const darkDustCount=mobile?(lowPowerMobile?20:36):60;
 let darkDustBudget=darkDustCount;
+const reducedMotionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
 function updateDarkDustBudget(){
  const compactPortrait=mobile&&innerWidth<=430&&innerHeight>innerWidth;
  const compactLandscape=mobile&&innerHeight<=430&&innerWidth>innerHeight;
- darkDustBudget=compactPortrait?(lowPowerMobile?12:20):compactLandscape?(lowPowerMobile?16:28):darkDustCount;
+ const motionScale=reducedMotionQuery.matches?.5:1;
+ const baseBudget=compactPortrait?(lowPowerMobile?12:20):compactLandscape?(lowPowerMobile?16:28):darkDustCount;
+ darkDustBudget=Math.max(8,Math.round(baseBudget*motionScale));
 }
 updateDarkDustBudget();
+if(reducedMotionQuery.addEventListener)reducedMotionQuery.addEventListener('change',updateDarkDustBudget);
+else if(reducedMotionQuery.addListener)reducedMotionQuery.addListener(updateDarkDustBudget);
 const darkDust=new THREE.InstancedMesh(
  new THREE.PlaneGeometry(1,1),
  new THREE.MeshBasicMaterial({map:darkDustTexture,transparent:true,opacity:.30,
