@@ -84,8 +84,9 @@ const darkDustMotes=Array.from({length:darkDustCount},(_,i)=>({
  size:.10+((i*17+3)%31)/31*.24
 }));
 function updateDarkDust(advance,driverX){
- for(let i=0;i<darkDustCount;i++){
-  if(i>=darkDustBudget){darkDustPose.position.set(0,-20,0);darkDustPose.scale.setScalar(0);darkDustPose.updateMatrix();darkDust.setMatrixAt(i,darkDustPose.matrix);continue}
+ // Submit only live instances; the allocated capacity stays available for recovery.
+ darkDust.count=darkDustBudget;
+ for(let i=0;i<darkDustBudget;i++){
   const p=darkDustMotes[i];
   p.z+=advance*.82;
   if(p.z>1.4)p.z-=34;
