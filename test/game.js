@@ -55,6 +55,13 @@ const darkDustTexture=new THREE.CanvasTexture(darkDustCanvas);
 darkDustTexture.colorSpace=THREE.SRGBColorSpace;
 const lowPowerMobile=mobile&&((navigator.connection&&navigator.connection.saveData)||navigator.deviceMemory&&navigator.deviceMemory<=2);
 const darkDustCount=mobile?(lowPowerMobile?20:36):60;
+let darkDustBudget=darkDustCount;
+function updateDarkDustBudget(){
+ const compactPortrait=mobile&&innerWidth<=430&&innerHeight>innerWidth;
+ const compactLandscape=mobile&&innerHeight<=430&&innerWidth>innerHeight;
+ darkDustBudget=compactPortrait?(lowPowerMobile?12:20):compactLandscape?(lowPowerMobile?16:28):darkDustCount;
+}
+updateDarkDustBudget();
 const darkDust=new THREE.InstancedMesh(
  new THREE.PlaneGeometry(1,1),
  new THREE.MeshBasicMaterial({map:darkDustTexture,transparent:true,opacity:.30,
@@ -72,6 +79,7 @@ const darkDustMotes=Array.from({length:darkDustCount},(_,i)=>({
 }));
 function updateDarkDust(advance,driverX){
  for(let i=0;i<darkDustCount;i++){
+  if(i>=darkDustBudget){darkDustPose.position.set(0,-20,0);darkDustPose.scale.setScalar(0);darkDustPose.updateMatrix();darkDust.setMatrixAt(i,darkDustPose.matrix);continue}
   const p=darkDustMotes[i];
   p.z+=advance*.82;
   if(p.z>1.4)p.z-=34;
@@ -10657,7 +10665,7 @@ renderer.render(scene,camera);
   }
  }else{perfFrames=0;perfStart=0}
  frameFailures=0}catch(e){frameFailures++;if(frameFailures===1){console.error(e);recoveryScreen('Rendering error: '+String(e.message||e).slice(0,100))}}}requestAnimationFrame(frame);
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();applyViewportQuality();});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();applyViewportQuality();updateDarkDustBudget();});
 // Touch drag temporarily overrides tilt, even if the browser reports stale motion data.
 // Arrow/A-D keys remain available; tilt resumes as soon as the drag ends.
 // Accessible touch steering for in-app browsers where motion permissions are unreliable.
