@@ -8016,7 +8016,7 @@ function musicTone(frequency,when,length,volume,wave='triangle'){
 }
 function updateMusic(){
  if(!active||paused||!soundOn||document.hidden||!audio||audio.state!=='running')return;
- if(!musicBus){musicBus=audio.createGain();musicBus.gain.value=.65;musicBus.connect(audio.destination);}
+ if(!musicBus){musicBus=audio.createGain();musicBus.connect(audio.destination);musicBus.gain.cancelScheduledValues(audio.currentTime);musicBus.gain.setValueAtTime(soundOn?.65:0,audio.currentTime);}
  const score=meters+bonus;const stage=score>=23000?6:score>=16000?5:score>=12000?4:score>=10000?3:score>=8000?2:score>=3000?1:0;
  const beat=.235-stage*.008;
  if(musicNext<audio.currentTime-.3)musicNext=audio.currentTime+.025;
