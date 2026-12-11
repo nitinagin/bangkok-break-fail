@@ -53,7 +53,8 @@ darkDustGlow.addColorStop(1,'rgba(255,227,181,0)');
 darkDustCtx.fillStyle=darkDustGlow;darkDustCtx.fillRect(0,0,32,32);
 const darkDustTexture=new THREE.CanvasTexture(darkDustCanvas);
 darkDustTexture.colorSpace=THREE.SRGBColorSpace;
-const darkDustCount=mobile?36:60;
+const lowPowerMobile=mobile&&((navigator.connection&&navigator.connection.saveData)||navigator.deviceMemory&&navigator.deviceMemory<=2);
+const darkDustCount=mobile?(lowPowerMobile?20:36):60;
 const darkDust=new THREE.InstancedMesh(
  new THREE.PlaneGeometry(1,1),
  new THREE.MeshBasicMaterial({map:darkDustTexture,transparent:true,opacity:.30,
