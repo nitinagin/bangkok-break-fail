@@ -2040,10 +2040,12 @@ function updateTaxiNeonGlints(){
  if(districtIndex!==1){taxiNeonGlints.visible=false;return;}
  let count=0;
  for(const h of hazards){
-  if(h.type!=='taxi'||count>=taxiNeonGlints.count)continue;
+  if(h.type!=='taxi'||count>=taxiNeonGlints.instanceMatrix.count)continue;
   let nearest=null,bestDistance=Infinity;
   for(const sign of reflectionSignAnchors){
-   const distance=Math.abs(sign.position.z-h.g.position.z);
+   const longitudinal=Math.abs(sign.position.z-h.g.position.z);
+   const lateral=Math.abs(sign.position.x-h.g.position.x);
+   const distance=Math.hypot(longitudinal,lateral*.85);
    if(distance<bestDistance){bestDistance=distance;nearest=sign;}
   }
   // Restrict reflected neon to nearby storefronts on the taxi's side of the road.
@@ -2068,13 +2070,8 @@ function updateTaxiNeonGlints(){
   taxiNeonGlints.setColorAt(count,taxiGlintColor);
   count++;
  }
- // Hide unused instances rather than leaving stale glints floating on the road.
- for(let i=count;i<taxiNeonGlints.count;i++){
-  taxiGlintDummy.position.set(0,-100,0);
-  taxiGlintDummy.scale.set(.001,.001,.001);
-  taxiGlintDummy.updateMatrix();
-  taxiNeonGlints.setMatrixAt(i,taxiGlintDummy.matrix);
- }
+ // Submit only active reflections; capacity stays in instanceMatrix.count.
+ taxiNeonGlints.count=count;
  taxiNeonGlints.visible=count>0;
  if(count){taxiNeonGlints.instanceMatrix.needsUpdate=true;if(taxiNeonGlints.instanceColor)taxiNeonGlints.instanceColor.needsUpdate=true;}
 }
