@@ -4331,7 +4331,7 @@ new GLTFLoader().load(TUKTUK_GLB,glb=>{
    // A multi-material GLB mesh may require one draw call per geometry group.
    drawCalls+=materials.length>1&&geo.groups.length?geo.groups.length:1;
    for(const material of materials)if(material){
-    if(material.map)colorMaps.add(material.map);
+    for(const key of ['map','normalMap','roughnessMap','metalnessMap'])if(material[key])colorMaps.add(material[key]);
     for(const key of textureKeys)if(material[key])textures.add(material[key]);
    }
   });
@@ -4372,7 +4372,7 @@ new GLTFLoader().load(TUKTUK_GLB,glb=>{
    }
    tex.image=canvas;tex.needsUpdate=true;
   }
-  // Keep paint and decals legible at oblique camera angles with bounded filtering.
+  // Keep paint, decals and PBR surface detail legible at oblique angles with bounded filtering.
   const anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
   for(const map of colorMaps){if((map.anisotropy||1)<anisotropy){map.anisotropy=anisotropy;map.needsUpdate=true}}
   // Bound implausible generated-GLB scalar finishes while preserving PBR maps.
