@@ -8034,7 +8034,7 @@ function startMusic(){
  const ctx=ensureAudioContext();if(!ctx)return;
  // Avoid duplicate priming tones when a tap, resume, or restart fires twice.
  if(musicBus&&musicNext>ctx.currentTime+.02)return;
- try{musicNext=0;musicStep=0;if(!musicBus){musicBus=ctx.createGain();musicBus.connect(ctx.destination);}musicBus.gain.cancelScheduledValues(ctx.currentTime);musicBus.gain.setValueAtTime(.65,ctx.currentTime);/* Prime an audible beat inside the user gesture for iOS Safari. */musicTone(110,ctx.currentTime+.035,.28,.38,'sawtooth');musicTone(65,ctx.currentTime+.035,.2,.5,'sine');}catch(e){}
+ try{musicNext=0;musicStep=0;if(!musicBus){musicBus=ctx.createGain();musicBus.connect(ctx.destination);}musicBus.gain.cancelScheduledValues(ctx.currentTime);musicBus.gain.setTargetAtTime(.65,ctx.currentTime,.035);/* Prime an audible beat inside the user gesture for iOS Safari. */musicTone(110,ctx.currentTime+.035,.28,.38,'sawtooth');musicTone(65,ctx.currentTime+.035,.2,.5,'sine');}catch(e){}
 }
 function setMusicGain(target){
  if(!musicBus||!audio)return;
