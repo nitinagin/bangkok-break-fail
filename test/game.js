@@ -5717,7 +5717,8 @@ function makeTaxi(){
   doorDecals.setMatrixAt(i,decalPose.matrix);
  }
  doorDecals.instanceMatrix.needsUpdate=true;
- doorDecals.frustumCulled=false;
+ doorDecals.computeBoundingSphere();
+ doorDecals.frustumCulled=true;
  doorDecals.renderOrder=2;
  g.add(doorDecals);
  // Wheel-arch lips break up the sedan's slab-like lower silhouette.
@@ -5741,7 +5742,8 @@ function makeTaxi(){
  }
  for(const wheels of [taxiWheels,taxiArches]){
   wheels.instanceMatrix.needsUpdate=true;
-  wheels.frustumCulled=false;
+  wheels.computeBoundingSphere();
+  wheels.frustumCulled=true;
   g.add(wheels);
  }
  const frontGlass=new THREE.Mesh(taxiFrontWindshieldGeometry,taxiWindshieldMaterial);
