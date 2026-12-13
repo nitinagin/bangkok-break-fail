@@ -5267,7 +5267,8 @@ function makeBus(variant='red'){
   roofVents.setMatrixAt(vent,roofVentPose.matrix);
  }
  roofVents.instanceMatrix.needsUpdate=true;
- roofVents.frustumCulled=false;
+ roofVents.computeBoundingSphere();
+ roofVents.frustumCulled=true;
  g.add(roofVents);
  part(g,cube(2.89,.23,5.34,accent,0,1.31,0));
  part(g,cube(2.9,.27,5.35,trim,0,.71,0));
@@ -5289,7 +5290,8 @@ function makeBus(variant='red'){
   busWheels.setMatrixAt(busWheelIndex++,busWheelPose.matrix);
  }
  busWheels.instanceMatrix.needsUpdate=true;
- busWheels.frustumCulled=false;
+ busWheels.computeBoundingSphere();
+ busWheels.frustumCulled=true;
  g.add(busWheels);
  // Wheel-arch lips sit just outside the body and follow the four tyre centres.
  // Static instancing avoids separate draw calls and keeps the drivable lane intact.
@@ -5303,7 +5305,8 @@ function makeBus(variant='red'){
   busWheelArches.setMatrixAt(archIndex++,busArchPose.matrix);
  }
  busWheelArches.instanceMatrix.needsUpdate=true;
- busWheelArches.frustumCulled=false;
+ busWheelArches.computeBoundingSphere();
+ busWheelArches.frustumCulled=true;
  g.add(busWheelArches);
  // Bangkok buses board from the left; the opposite side stays uninterrupted.
  const door=new THREE.Mesh(busDoorPane,busDoorMaterial);
