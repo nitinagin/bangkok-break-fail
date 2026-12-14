@@ -2014,6 +2014,10 @@ function updateYaowaratReflections(){
   neonReflectionDummy.position.set(anchor?anchor.position.x*.84:(i%2===0?-4.1:4.1),
    .077,anchor?anchor.position.z+1.3:-16-i*18);
   neonReflectionDummy.rotation.set(-Math.PI/2,0,0);
+  // Larger blade signs cast broader, longer streaks; keep the same ten instances.
+  const signWidth=anchor?anchor.geometry.parameters.width:1.35;
+  const signHeight=anchor?anchor.geometry.parameters.height:3.45;
+  neonReflectionDummy.scale.set(signWidth/1.9,signHeight/4.8,1);
   neonReflectionDummy.updateMatrix();
   neonReflections.setMatrixAt(i,neonReflectionDummy.matrix);
  }
