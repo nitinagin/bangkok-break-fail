@@ -2330,7 +2330,9 @@ const bridgeConcrete=new THREE.MeshStandardMaterial({color:0xd6d9d8,map:ramaConc
 const bridgeUnderside=new THREE.MeshStandardMaterial({color:0xabb1b2,map:ramaConcreteMap,roughnessMap:ramaConcreteRoughness,roughness:.99,metalness:0});
 const bridgeDeckConcrete=new THREE.MeshStandardMaterial({color:0xd4d7d6,map:ramaDeckMap,roughnessMap:ramaDeckRoughness,roughness:.96,metalness:0});
 const bridgeRail=mat(0x888b88),workOrange=mat(0xd86b36);
-const bridgeJoint=mat(0x454a4b),bridgeSteel=mat(0x775d4c);
+const bridgeJoint=mat(0x454a4b);
+// Exposed starter bars: oxidized steel with subdued metallic highlights.
+const bridgeSteel=new THREE.MeshStandardMaterial({color:0x775d4c,roughness:.83,metalness:.38});
 const bridgeReflector=new THREE.MeshBasicMaterial({color:0xffe6b0});
 const coneWhite=new THREE.MeshBasicMaterial({color:0xf8eee0});
 const reflectorGeo=new THREE.BoxGeometry(.14,.19,.72);
