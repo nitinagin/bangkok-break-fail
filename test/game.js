@@ -629,7 +629,7 @@ darkRoadRoughnessTexture.colorSpace=THREE.NoColorSpace;
 for(const texture of [darkRoadNormalTexture,darkRoadRoughnessTexture]){
  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
  texture.repeat.copy(darkRoadTexture.repeat);
- texture.anisotropy=2;
+ texture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 }
 const darkRoadAsphalt=new THREE.MeshStandardMaterial({
  color:0xbfc2c4,map:darkRoadTexture,roughnessMap:darkRoadRoughnessTexture,
@@ -808,7 +808,7 @@ for(let py=0;py<256;py++)for(let px=0;px<192;px++){
 lowBeamCtx.putImageData(lowBeamPixels,0,0);
 const lowBeamTexture=new THREE.CanvasTexture(lowBeamCanvas);
 lowBeamTexture.colorSpace=THREE.SRGBColorSpace;
-lowBeamTexture.anisotropy=mobile?1:2;
+lowBeamTexture.anisotropy=Math.min(mobile?1:2,renderer.capabilities.getMaxAnisotropy());
 const darkRoadLowBeam=new THREE.Mesh(
  new THREE.PlaneGeometry(11,37),
  new THREE.MeshBasicMaterial({map:lowBeamTexture,transparent:true,
@@ -1165,7 +1165,7 @@ function makeYaowaratAwning(variant){
   ctx.fillRect(x,y,1+k%3,2+k%9);
  }
  const texture=new THREE.CanvasTexture(canvas);
- texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=mobile?2:4;
+ texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({map:texture,roughness:.89,metalness:0});
 }
 const awningColors=Array.from({length:3},(_,i)=>makeYaowaratAwning(i));
@@ -1273,7 +1273,7 @@ const signMaterials=[mat(0xff267a),mat(0x086bd8),mat(0x1cbf7a)];function makeYao
  };
  paint();
  const texture=new THREE.CanvasTexture(canvas);
- texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=mobile?2:4;
+ texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
  if(document.fonts&&document.fonts.ready){
   document.fonts.ready.then(()=>{paint();texture.needsUpdate=true;}).catch(()=>{});
  }
@@ -1565,7 +1565,7 @@ function facadeMaterial(seed){
    a.fillStyle='rgba(238,222,194,.6)';a.fillRect(x-10,y+82,101,2);
   }
  }
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=2;
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({map:t,roughness:.91,metalness:0});
 }
 const facadeMaterials=Array.from({length:8},(_,i)=>facadeMaterial(i));
@@ -1636,7 +1636,7 @@ function makeShopWindowMaterial(variant){
   p.fillRect(x,y,1+(k%2),4+(k%6)*3);
  }
  const texture=new THREE.CanvasTexture(c);
- texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=2;
+ texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({
   map:texture,metalness:.12,roughness:lit?.33:.2,
   emissive:lit?0x5c2c12:0x0b1722,emissiveIntensity:lit?.3:.08
@@ -1745,7 +1745,7 @@ function neonBlade(text,paletteIndex=0,thaiLabel='เยาวราช'){
  a.fillStyle=palette.core;a.fillText(thaiLabel,96,469,140);
  a.shadowBlur=0;
  const t=new THREE.CanvasTexture(c);
- t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=2;
+ t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide});
 }
 const neonBladeMaterials=[
@@ -1804,7 +1804,7 @@ for(let k=0;k<12;k++){
 yaowaratACPaint.strokeStyle='#c2c9c4';yaowaratACPaint.lineWidth=4;
 yaowaratACPaint.strokeRect(3,3,122,122);
 const yaowaratACTexture=new THREE.CanvasTexture(yaowaratACCanvas);
-yaowaratACTexture.colorSpace=THREE.SRGBColorSpace;yaowaratACTexture.anisotropy=2;
+yaowaratACTexture.colorSpace=THREE.SRGBColorSpace;yaowaratACTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const yaowaratACBody=new THREE.MeshStandardMaterial({color:0xb8c2c1,metalness:.32,roughness:.74});
 const yaowaratACGrille=new THREE.MeshStandardMaterial({map:yaowaratACTexture,metalness:.26,roughness:.78});
 const yaowaratRainPipe=new THREE.MeshStandardMaterial({color:0x566368,metalness:.5,roughness:.72});
@@ -1881,7 +1881,7 @@ const yaowaratDistantFacades=Array.from({length:3},(_,variant)=>{
  }
  ctx.fillStyle='rgba(15,17,20,.32)';ctx.fillRect(0,371,256,5);
  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
- map.anisotropy=mobile?1:2;
+ map.anisotropy=Math.min(mobile?1:2,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({map,metalness:.04,roughness:.88,side:THREE.DoubleSide});
 });
 function building(x,z,i){
@@ -2443,7 +2443,7 @@ for(let i=0;i<64;i++){
 }
 const barrierStripeTexture=new THREE.CanvasTexture(barrierStripeCanvas);
 barrierStripeTexture.colorSpace=THREE.SRGBColorSpace;
-barrierStripeTexture.anisotropy=mobile?2:4;
+barrierStripeTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 // Headlamp-readable retroreflective chevrons: preserve the PBR concrete and
 // blackout while lifting only the red/white safety tape (zero extra draw calls).
 const siteStripeMaterial=new THREE.MeshStandardMaterial({
@@ -2631,7 +2631,7 @@ for(let i=0;i<92;i++){
 const excavatorPaintMap=new THREE.CanvasTexture(excavatorPaintCanvas);
 excavatorPaintMap.colorSpace=THREE.SRGBColorSpace;
 const excavatorRoughMap=new THREE.CanvasTexture(excavatorRoughCanvas);
-excavatorPaintMap.anisotropy=excavatorRoughMap.anisotropy=2;
+excavatorPaintMap.anisotropy=excavatorRoughMap.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const ramaExcavatorPaint=new THREE.MeshStandardMaterial({
  color:0xffffff,map:excavatorPaintMap,roughnessMap:excavatorRoughMap,
  metalness:.28,roughness:.86
@@ -2655,7 +2655,7 @@ for(let n=0;n<170;n++){
 const ramaTrackMap=new THREE.CanvasTexture(ramaTrackCanvas);
 ramaTrackMap.colorSpace=THREE.SRGBColorSpace;
 ramaTrackMap.wrapS=ramaTrackMap.wrapT=THREE.RepeatWrapping;
-ramaTrackMap.repeat.set(2,3);ramaTrackMap.anisotropy=2;
+ramaTrackMap.repeat.set(2,3);ramaTrackMap.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const ramaExcavatorRubber=new THREE.MeshStandardMaterial({
  color:0xffffff,map:ramaTrackMap,metalness:.12,roughness:.93
 });
@@ -2919,7 +2919,7 @@ ramaWarningCtx.font='bold 21px Arial,sans-serif';
 ramaWarningCtx.fillText('RAMA II  •  SLOW DOWN',256,208,480);
 const ramaWarningTexture=new THREE.CanvasTexture(ramaWarningCanvas);
 ramaWarningTexture.colorSpace=THREE.SRGBColorSpace;
-ramaWarningTexture.anisotropy=2;
+ramaWarningTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const ramaWarningMaterial=new THREE.MeshStandardMaterial({
  map:ramaWarningTexture,roughness:.63,metalness:.03,
  emissive:0xffffff,emissiveMap:ramaWarningTexture,emissiveIntensity:.42,
@@ -3307,7 +3307,7 @@ cockpitFinishCtx.font='bold 9px sans-serif';cockpitFinishCtx.fillStyle='#d9d8c5'
 cockpitFinishCtx.fillText('km/h',96,81);cockpitFinishCtx.fillText('FUEL',160,79);
 const cockpitFinishTexture=new THREE.CanvasTexture(cockpitFinishCanvas);
 cockpitFinishTexture.colorSpace=THREE.SRGBColorSpace;
-cockpitFinishTexture.anisotropy=mobile?2:4;
+cockpitFinishTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
  // Repaint the existing 256x128 PBR dashboard map only on district changes.
  // Real Bangkok shop neon glances across the two bonnet shoulders; blackout
  // roads restore the original brushed-metal finish. No new texture/draw call.
@@ -3424,7 +3424,7 @@ function paintCockpitMirrorDistrict(stage){
 paintCockpitMirrorDistrict(1);
 const cockpitMirrorTexture=new THREE.CanvasTexture(cockpitMirrorCanvas);
 cockpitMirrorTexture.colorSpace=THREE.SRGBColorSpace;
-cockpitMirrorTexture.anisotropy=mobile?2:4;
+cockpitMirrorTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const cockpitMirrorMaterial=new THREE.MeshPhysicalMaterial({map:cockpitMirrorTexture,metalness:.12,roughness:.19,clearcoat:.55,clearcoatRoughness:.18});
 function cockpitTube(pts,r,m){const path=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const o=new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(8,pts.length*5),r,6,false),m);cockpit.add(o);return o}
 // Sculpt the driver-visible bonnet from the existing single PBR panel: a
@@ -3477,7 +3477,7 @@ for(let i=0;i<76;i++){
 }
 const cockpitRainTexture=new THREE.CanvasTexture(cockpitRainCanvas);
 cockpitRainTexture.colorSpace=THREE.SRGBColorSpace;
-cockpitRainTexture.anisotropy=mobile?2:4;
+cockpitRainTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const rainEdgePositions=[],rainEdgeUVs=[],rainEdgeIndices=[];
 for(const side of [-1,1]){
  const base=rainEdgePositions.length/3;
@@ -3862,7 +3862,7 @@ dialPaint.fillText('BANGKOK',128,193);
  dialPaint.restore();
 const speedometerTexture=new THREE.CanvasTexture(speedometerCanvas);
 speedometerTexture.colorSpace=THREE.SRGBColorSpace;
-speedometerTexture.anisotropy=mobile?2:4;
+speedometerTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const dialFace=new THREE.Mesh(new THREE.CircleGeometry(.166,32),
  new THREE.MeshStandardMaterial({map:speedometerTexture,emissive:0x88aab9,
   emissiveMap:speedometerTexture,emissiveIntensity:.2,metalness:.08,roughness:.56}));
@@ -3908,7 +3908,7 @@ for(const y of [9,14,49,54]){
 }
 const tyreBumpTexture=new THREE.CanvasTexture(tyreBumpCanvas);
 tyreBumpTexture.wrapS=THREE.RepeatWrapping;
-tyreBumpTexture.anisotropy=mobile?2:4;
+tyreBumpTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const playerRubber=new THREE.MeshStandardMaterial({color:0x171a1e,metalness:0,roughness:.94,bumpMap:tyreBumpTexture,bumpScale:.028});
 const playerFabric=new THREE.MeshStandardMaterial({color:0x8e3042,metalness:0,roughness:.91,side:THREE.DoubleSide});
 const playerGlass=new THREE.MeshPhysicalMaterial({color:0x93b9c3,metalness:0,roughness:.16,transparent:true,opacity:.58,depthWrite:false,side:THREE.DoubleSide});
@@ -4014,7 +4014,7 @@ for(let i=0;i<22;i++){
  playerCanopyCtx.fillRect(x,y,1,25+(i%5)*9);
 }
 const playerCanopyTexture=new THREE.CanvasTexture(playerCanopyCanvas);
-playerCanopyTexture.colorSpace=THREE.SRGBColorSpace;playerCanopyTexture.anisotropy=mobile?2:4;
+playerCanopyTexture.colorSpace=THREE.SRGBColorSpace;playerCanopyTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const canopyFabric=new THREE.MeshStandardMaterial({map:playerCanopyTexture,roughness:.95,metalness:0,side:THREE.DoubleSide});
 const canopyVertices=[],canopyUVs=[],canopyIndices=[],roofRows=8,roofCols=8;
 for(let j=0;j<=roofRows;j++){
@@ -4219,7 +4219,7 @@ playerLampCtx.lineTo(99,237);playerLampCtx.lineTo(88,237);playerLampCtx.closePat
 playerLampCtx.fill();
 const playerLampTexture=new THREE.CanvasTexture(playerLampCanvas);
 playerLampTexture.colorSpace=THREE.SRGBColorSpace;
-playerLampTexture.anisotropy=mobile?2:4;
+playerLampTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const playerLampGeometry=new THREE.PlaneGeometry(.28,.40,4,6);
 const playerLampPositions=playerLampGeometry.attributes.position;
 for(let i=0;i<playerLampPositions.count;i++){
@@ -4286,7 +4286,7 @@ for(let i=0;i<210;i++){
 }
 const playerRearTexture=new THREE.CanvasTexture(playerRearCanvas);
 playerRearTexture.colorSpace=THREE.SRGBColorSpace;
-playerRearTexture.anisotropy=mobile?2:4;
+playerRearTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const playerRearPanel=new THREE.Mesh(
  new THREE.PlaneGeometry(1.62,.42),
  new THREE.MeshPhysicalMaterial({map:playerRearTexture,metalness:.28,roughness:.49,
@@ -6092,7 +6092,7 @@ tukWindscreenCtx.strokeStyle='rgba(192,198,190,.43)';
 tukWindscreenCtx.lineWidth=.8;tukWindscreenCtx.stroke();
 const tukWindscreenTexture=new THREE.CanvasTexture(tukWindscreenCanvas);
 tukWindscreenTexture.colorSpace=THREE.SRGBColorSpace;
-tukWindscreenTexture.anisotropy=2;
+tukWindscreenTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const tukWindscreen=new THREE.MeshPhysicalMaterial({
  map:tukWindscreenTexture,color:0xb0c3c9,metalness:0,roughness:.2,
  clearcoat:.55,clearcoatRoughness:.16,transparent:true,opacity:.83,
@@ -6125,7 +6125,7 @@ for(const x of [65,128,191]){
 }
 const tukSeatTexture=new THREE.CanvasTexture(tukSeatCanvas);
 tukSeatTexture.colorSpace=THREE.SRGBColorSpace;
-tukSeatTexture.anisotropy=2;
+tukSeatTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const tukSeat=new THREE.MeshStandardMaterial({map:tukSeatTexture,color:0xffffff,metalness:0,roughness:.84});
 // Rounded cushions use the same two draw calls as the previous square bench.
 // Shape UVs are normalized so stitching follows the upholstered faces.
@@ -6215,7 +6215,7 @@ function makeTukLampLensTexture(rear){
  ctx.beginPath();ctx.arc(64,64,53,0,Math.PI*2);
  ctx.lineWidth=1.5;ctx.strokeStyle=rear?'rgba(255,184,139,.5)':'rgba(241,247,230,.58)';ctx.stroke();
  const texture=new THREE.CanvasTexture(canvas);
- texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=2;
+ texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
  return texture;
 }
 const tukHeadLensTexture=makeTukLampLensTexture(false);
@@ -6287,7 +6287,7 @@ for(let i=0;i<36;i++){
 }
 const tukServiceTexture=new THREE.CanvasTexture(tukServiceCanvas);
 tukServiceTexture.colorSpace=THREE.SRGBColorSpace;
-tukServiceTexture.anisotropy=2;
+tukServiceTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const tukServiceMaterial=new THREE.MeshStandardMaterial({
  map:tukServiceTexture,metalness:.38,roughness:.58,side:THREE.DoubleSide
 });
@@ -6328,7 +6328,7 @@ tukGaugeCtx.fillStyle='#b9c0b8';tukGaugeCtx.fill();
 tukGaugeCtx.font='11px sans-serif';tukGaugeCtx.textAlign='center';
 tukGaugeCtx.fillStyle='#b4bcb5';tukGaugeCtx.fillText('km/h',64,92);
 const tukGaugeTexture=new THREE.CanvasTexture(tukGaugeCanvas);
-tukGaugeTexture.colorSpace=THREE.SRGBColorSpace;tukGaugeTexture.anisotropy=2;
+tukGaugeTexture.colorSpace=THREE.SRGBColorSpace;tukGaugeTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const tukGaugeMaterial=new THREE.MeshStandardMaterial({map:tukGaugeTexture,metalness:.08,roughness:.53,side:THREE.DoubleSide});
 // One baked Bangkok tuk-tuk registration plate atlas, reused at both ends of
 // every cached traffic model. Thai lettering, weathered yellow enamel and
@@ -6363,7 +6363,7 @@ for(let i=0;i<105;i++){
 }
 const tukPlateTexture=new THREE.CanvasTexture(tukPlateCanvas);
 tukPlateTexture.colorSpace=THREE.SRGBColorSpace;
-tukPlateTexture.anisotropy=mobile?2:4;
+tukPlateTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const tukPlateMaterial=new THREE.MeshStandardMaterial({
  map:tukPlateTexture,metalness:.08,roughness:.59,side:THREE.DoubleSide
 });
@@ -6405,7 +6405,7 @@ for(let i=0;i<85;i++){
 }
 const tukRearLampTexture=new THREE.CanvasTexture(tukRearLampCanvas);
 tukRearLampTexture.colorSpace=THREE.SRGBColorSpace;
-tukRearLampTexture.anisotropy=mobile?2:4;
+tukRearLampTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const tukRearLampMaterial=new THREE.MeshPhysicalMaterial({
  map:tukRearLampTexture,emissiveMap:tukRearLampTexture,
  emissive:0x663323,emissiveIntensity:.19,metalness:0,roughness:.3,
@@ -7153,7 +7153,7 @@ function getYakshaPatina(){
  for(const texture of [map,bump]){
   texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
   texture.repeat.set(2,2);
-  texture.anisotropy=2;
+  texture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
  }
  yakshaPatinaCache={map,bump};
  return yakshaPatinaCache;
@@ -7459,7 +7459,7 @@ for(let i=0;i<5;i++){
 }
 const ramaDebrisTexture=new THREE.CanvasTexture(ramaDebrisCanvas);
 ramaDebrisTexture.colorSpace=THREE.SRGBColorSpace;
-ramaDebrisTexture.anisotropy=mobile?2:4;
+ramaDebrisTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const ramaDebrisConcrete=new THREE.MeshStandardMaterial({map:ramaDebrisTexture,color:0xffffff,roughness:.94,metalness:0,side:THREE.DoubleSide});
 const ramaDebrisRebar=new THREE.MeshStandardMaterial({color:0x6c5446,roughness:.83,metalness:.68});
 const obstacleTemplates={};
@@ -7553,7 +7553,7 @@ checkpointWarningCtx.font='bold 29px sans-serif';
 checkpointWarningCtx.fillText('ลดความเร็ว',256,117,300);
 const checkpointWarningTexture=new THREE.CanvasTexture(checkpointWarningCanvas);
 checkpointWarningTexture.colorSpace=THREE.SRGBColorSpace;
-checkpointWarningTexture.anisotropy=mobile?2:4;
+checkpointWarningTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const checkpointWarningMaterial=new THREE.MeshStandardMaterial({
  map:checkpointWarningTexture,metalness:.04,roughness:.43,
  emissive:0x4b2c0b,emissiveIntensity:.22,side:THREE.DoubleSide
@@ -9232,7 +9232,7 @@ const tentColors=tentPalettes.map(([light,dark],variant)=>{
   ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(256,y);ctx.stroke();
  }
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
- texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=2;
+ texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({map:texture,roughness:.94,metalness:0,side:THREE.DoubleSide});
 });
 // One shared pitched canvas roof replaces 16 flat toy-block slabs.
@@ -9513,7 +9513,7 @@ function makeFruitPushcart(){
  cc.fillStyle='#a73535';cc.fillRect(0,0,32,64);
  for(let i=0;i<64;i+=4){cc.fillStyle='rgba(44,26,19,.045)';cc.fillRect(0,i,64,1)}
  const clothTex=new THREE.CanvasTexture(clothCanvas);clothTex.colorSpace=THREE.SRGBColorSpace;
- clothTex.wrapS=THREE.RepeatWrapping;clothTex.repeat.set(4,1);clothTex.anisotropy=mobile?2:4;
+ clothTex.wrapS=THREE.RepeatWrapping;clothTex.repeat.set(4,1);clothTex.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
  const cloth=new THREE.MeshStandardMaterial({map:clothTex,roughness:.98,side:THREE.DoubleSide});
  const verts=[],uv=[],indices=[],segments=8;
  for(let j=0;j<=1;j++)for(let i=0;i<=segments;i++){
@@ -9562,7 +9562,7 @@ for(let i=0;i<440;i++){
 }
 const dogCoatTexture=new THREE.CanvasTexture(dogCoatCanvas);
 dogCoatTexture.colorSpace=THREE.SRGBColorSpace;
-dogCoatTexture.anisotropy=2;
+dogCoatTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
 const dogFur=new THREE.MeshStandardMaterial({map:dogCoatTexture,color:0xe0c3a0,roughness:.94,metalness:0});
 const dogEar=new THREE.MeshStandardMaterial({color:0x604734,roughness:.96});
 const dogNose=new THREE.MeshStandardMaterial({color:0x25211f,roughness:.72});
@@ -9718,7 +9718,7 @@ function expresswayVehicle(type){
    const x=(k*67+seed*23)%236,y=(k*97+seed*11)%480;
    ctx.fillStyle='rgba(177,160,144,.11)';ctx.fillRect(x,y,7+k%13,4+k%19);
   }
-  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=2;
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
   return new THREE.MeshStandardMaterial({map,roughness:.91,metalness:.02});
  }
  function pattayaGlassMaterial(seed){
@@ -9757,7 +9757,7 @@ function expresswayVehicle(type){
    reflection.addColorStop(1,'rgba(133,184,203,0)');
    ctx.fillStyle=reflection;ctx.fillRect(x,15,22,218);
   }
-  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=2;
+  const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
   return new THREE.MeshStandardMaterial({map,roughness:.27,metalness:.19});
  }
  const pattayaWalls=[pattayaWallMaterial(0),pattayaWallMaterial(1)];
