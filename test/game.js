@@ -15,8 +15,11 @@ function applyViewportQuality(){
  // Older phones benefit more from a stable backbuffer than from extra DPR.
  // Use the browser's memory hint when available; keep the normal cap otherwise.
  const memoryCap=(mobile&&navigator.deviceMemory&&navigator.deviceMemory<=2)?0.9:phoneCap;
- mobilePixelRatio=Math.min(devicePixelRatio||1,mobile?memoryCap:1.25);
- renderer.setPixelRatio(mobilePixelRatio);
+ // Bound the actual backbuffer area on large phones/tablets, including landscape.
+ const areaCap=mobile?Math.sqrt(900000/Math.max(1,innerWidth*innerHeight)):Infinity;
+ const nextRatio=Math.min(devicePixelRatio||1,mobile?memoryCap:1.25,areaCap);
+ // setPixelRatio itself resizes the renderer; avoid that allocation on unchanged DPR.
+ if(mobilePixelRatio!==nextRatio){mobilePixelRatio=nextRatio;renderer.setPixelRatio(nextRatio);}
  renderer.setSize(innerWidth,innerHeight,false);
 }
 applyViewportQuality();renderer.setClearColor(0x20104e);renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.insertBefore(renderer.domElement,document.body.firstChild);
