@@ -2465,8 +2465,24 @@ const siteStripeGeo=new THREE.PlaneGeometry(2.75,.36);
 // Exposed reinforcement at the unfinished pier: rusted PBR steel and one
 // shared instanced box instead of four individual rods plus separate ties.
 const ramaRebarGeometry=new THREE.BoxGeometry(1,1,1);
+// Shared packed roughness/metalness texture: oxidized patches are matte,
+// exposed steel is smoother and more metallic. Deterministic, no frame work.
+const ramaSteelSurface=(()=>{
+ const size=64,data=new Uint8Array(size*size*4);
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+  const i=(y*size+x)*4;
+  const grain=((Math.imul(x+1,73856093)^Math.imul(y+1,19349663))>>>0)%31;
+  const oxide=Math.max(0,Math.min(1,.5+.28*Math.sin(x*.31+y*.19)+.24*Math.sin(y*.57-x*.13)));
+  data[i]=255;data[i+1]=Math.round(105+120*oxide+grain*.5);
+  data[i+2]=Math.round(225-175*oxide);data[i+3]=255;
+ }
+ const t=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
+ t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;
+ t.generateMipmaps=true;t.needsUpdate=true;return t;
+})();
 const ramaRebarMaterial=new THREE.MeshStandardMaterial({
- color:0x805b43,metalness:.62,roughness:.78
+ color:0x805b43,metalness:.9,roughness:1,
+ roughnessMap:ramaSteelSurface,metalnessMap:ramaSteelSurface
 });
 // One unit-box geometry and one PBR steel material for every crane strut.
 // Triangulated silhouette replaces three toy-like solid beams, without shadows
@@ -7478,7 +7494,7 @@ const ramaDebrisTexture=new THREE.CanvasTexture(ramaDebrisCanvas);
 ramaDebrisTexture.colorSpace=THREE.SRGBColorSpace;
 ramaDebrisTexture.anisotropy=Math.min(mobile?2:4,renderer.capabilities.getMaxAnisotropy());
 const ramaDebrisConcrete=new THREE.MeshStandardMaterial({map:ramaDebrisTexture,color:0xffffff,roughness:.94,metalness:0,side:THREE.DoubleSide});
-const ramaDebrisRebar=new THREE.MeshStandardMaterial({color:0x6c5446,roughness:.83,metalness:.68});
+const ramaDebrisRebar=new THREE.MeshStandardMaterial({color:0x6c5446,roughness:1,metalness:.9,roughnessMap:ramaSteelSurface,metalnessMap:ramaSteelSurface});
 const obstacleTemplates={};
 function makeConstructionDebris(){
  const g=new THREE.Group();
