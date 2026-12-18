@@ -2102,7 +2102,7 @@ function updateTukNeonGlints(){
  if(districtIndex!==1){tukNeonGlints.visible=false;return;}
  let count=0;
  for(const h of hazards){
-  if(h.type!=='tuktuk'||h.g.userData.detailedTukTuk||count>=tukNeonGlints.count)continue;
+  if(h.type!=='tuktuk'||h.g.userData.detailedTukTuk||count>=tukNeonGlints.instanceMatrix.count)continue;
   let nearest=null,bestDistance=Infinity;
   for(const sign of reflectionSignAnchors){
    // Select the closest storefront in road space, not just along the road.
@@ -2133,13 +2133,8 @@ function updateTukNeonGlints(){
   tukNeonGlints.setColorAt(count,tukGlintColor);
   count++;
  }
- // Collapse unused slots to prevent stale reflections from recycled hazards.
- for(let i=count;i<tukNeonGlints.count;i++){
-  tukGlintDummy.position.set(0,-100,0);
-  tukGlintDummy.scale.set(.001,.001,.001);
-  tukGlintDummy.updateMatrix();
-  tukNeonGlints.setMatrixAt(i,tukGlintDummy.matrix);
- }
+ // Submit only active reflections; capacity stays in instanceMatrix.count.
+ tukNeonGlints.count=count;
  tukNeonGlints.visible=count>0;
  if(count){
   tukNeonGlints.instanceMatrix.needsUpdate=true;
