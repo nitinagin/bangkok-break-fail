@@ -5416,6 +5416,13 @@ const taxiPaintYellow=new THREE.MeshPhysicalMaterial({color:0xf3c62d,metalness:.
   material.roughnessMap=taxiPaintRoughnessMap;
  }
 
+// Reuse the existing vehicle paint atlas for weathered Bangkok bus liveries.
+for(const material of [busBlue,busCream,busRed,busYellow,busGreen]){
+ material.map=taxiPaintColorMap;
+ material.roughnessMap=taxiPaintRoughnessMap;
+ material.needsUpdate=true;
+}
+
 const taxiTintedGlass=new THREE.MeshPhysicalMaterial({color:0x263f4b,metalness:.12,roughness:.16,clearcoat:.75,clearcoatRoughness:.14,transparent:true,opacity:.89,side:THREE.DoubleSide,depthWrite:false});
 // Shared 256x128 reflective taxi glass: baked sky, Bangkok shopfronts and rain grime.
 // One atlas for six windows; no environment probes, new meshes or per-frame work.
