@@ -1193,6 +1193,18 @@ const signMaterials=[mat(0xff267a),mat(0x086bd8),mat(0x1cbf7a)];function makeYao
   ctx.fillStyle='#15141d';ctx.fillRect(13,13,486,230);
   ctx.strokeStyle='#a48a65';ctx.lineWidth=9;ctx.strokeRect(10,10,492,236);
   ctx.strokeStyle='#30252a';ctx.lineWidth=5;ctx.strokeRect(23,23,466,210);
+  // Baked enamel panel seams and chipped paint catch the neon spill.
+  // Deterministic details stay behind the lettering and use the existing atlas.
+  for(const x of [174,338]){
+   ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(x,39,2,174);
+   ctx.fillStyle='rgba(190,166,132,.09)';ctx.fillRect(x+2,39,1,174);
+  }
+  for(let chip=0;chip<96;chip++){
+   const x=16+(chip*73+index*31)%480;
+   const y=chip%2===0?15+(chip*11)%10:231+(chip*13)%10;
+   ctx.fillStyle=chip%3===0?'rgba(202,174,124,.35)':'rgba(12,10,13,.48)';
+   ctx.fillRect(x,y,1+chip%4,1+chip%2);
+  }
   // Stamped rivets and rain streaks give the illuminated face a physical scale.
   for(let bolt=0;bolt<12;bolt++){
    const bx=35+bolt*40;
