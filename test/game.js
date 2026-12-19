@@ -8356,6 +8356,25 @@ for(const x of [14,43,72,101]){
  boatWoodCtx.fillStyle='rgba(29,22,18,.48)';boatWoodCtx.fillRect(x,0,2,256);
  boatWoodCtx.fillStyle='rgba(201,165,112,.22)';boatWoodCtx.fillRect(x+3,0,1,256);
 }
+// Baked hull fasteners and split grain: shared atlas, no additional geometry.
+for(const seam of [14,43,72,101]){
+ for(let row=0;row<8;row++){
+  const y=12+row*32+(seam%5);
+  boatWoodCtx.fillStyle='rgba(35,28,23,.65)';
+  boatWoodCtx.fillRect(seam+5,y,2,3);
+  boatWoodCtx.fillStyle='rgba(192,155,108,.35)';
+  boatWoodCtx.fillRect(seam+5,y,1,1);
+ }
+}
+for(let n=0;n<18;n++){
+ const x=4+(n*37)%119,y=8+(n*53)%215;
+ boatWoodCtx.strokeStyle='rgba(37,28,20,.30)';
+ boatWoodCtx.lineWidth=.8;
+ boatWoodCtx.beginPath();
+ boatWoodCtx.moveTo(x,y);
+ boatWoodCtx.quadraticCurveTo(x+2,y+9,x-1,y+18+n%12);
+ boatWoodCtx.stroke();
+}
 const boatWoodTexture=new THREE.CanvasTexture(boatWoodCanvas);
 boatWoodTexture.colorSpace=THREE.SRGBColorSpace;
 boatWoodTexture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
