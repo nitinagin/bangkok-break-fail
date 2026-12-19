@@ -9222,6 +9222,18 @@ for(let n=0;n<16;n++)for(const side of [-1,1]){
 // Weathered, stitched Chatuchak tarpaulin: three shared PBR canvases, baked once.
 // Fabric folds, sun-faded stripes, rain staining and weave grain replace flat toy-like tents.
 const tentPalettes=[['#e2d5ae','#ae825c'],['#d8d9c6','#6f9385'],['#e4c6b6','#b77770']];
+// Shared linear-data roughness map: smoother worn fold crests, matte dusty troughs.
+const tentRoughCanvas=document.createElement('canvas');
+tentRoughCanvas.width=tentRoughCanvas.height=64;
+const tentRoughCtx=tentRoughCanvas.getContext('2d');
+for(let x=0;x<64;x++){
+ const fold=Math.cos(x*Math.PI/8);
+ const value=Math.round(225-22*fold);
+ tentRoughCtx.fillStyle='rgb('+value+','+value+','+value+')';
+ tentRoughCtx.fillRect(x,0,1,64);
+}
+const tentRoughTexture=new THREE.CanvasTexture(tentRoughCanvas);
+tentRoughTexture.wrapS=tentRoughTexture.wrapT=THREE.RepeatWrapping;
 const tentColors=tentPalettes.map(([light,dark],variant)=>{
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
  const ctx=canvas.getContext('2d');ctx.fillStyle=light;ctx.fillRect(0,0,256,256);
@@ -9266,7 +9278,7 @@ const tentColors=tentPalettes.map(([light,dark],variant)=>{
  }
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
  texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy());
- return new THREE.MeshStandardMaterial({map:texture,roughness:.94,metalness:0,side:THREE.DoubleSide});
+ return new THREE.MeshStandardMaterial({map:texture,roughness:1,roughnessMap:tentRoughTexture,metalness:0,side:THREE.DoubleSide});
 });
 // One shared pitched canvas roof replaces 16 flat toy-block slabs.
 // Ridge, gentle longitudinal sag and hanging fabric hems are baked into a
