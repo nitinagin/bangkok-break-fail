@@ -8160,9 +8160,14 @@ for(let y=0;y<256;y++)for(let x=0;x<256;x++){
  const i=y*256+x,p=i*4;
  const dx=canalWaterHeights[y*256+((x+1)&255)]-canalWaterHeights[y*256+((x+255)&255)];
  const dy=canalWaterHeights[((y+1)&255)*256+x]-canalWaterHeights[((y+255)&255)*256+x];
- canalWaterNormal.data[p]=Math.round(128-dx*35);
- canalWaterNormal.data[p+1]=Math.round(128-dy*35);
- canalWaterNormal.data[p+2]=252;
+ // Normalize tangent-space slopes and add short, crossing wind ripples.
+ const ripplePhase=canalTau*(23*x-11*y)/256;
+ const rippleSlope=.045*Math.cos(ripplePhase);
+ const nx=-dx*.275-rippleSlope,ny=-dy*.275+rippleSlope*.48;
+ const invLength=1/Math.sqrt(1+nx*nx+ny*ny);
+ canalWaterNormal.data[p]=Math.round(127.5+127.5*nx*invLength);
+ canalWaterNormal.data[p+1]=Math.round(127.5+127.5*ny*invLength);
+ canalWaterNormal.data[p+2]=Math.round(127.5+127.5*invLength);
  canalWaterNormal.data[p+3]=255;
 }
 canalWaterCtx.putImageData(canalWaterColor,0,0);
