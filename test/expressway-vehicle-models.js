@@ -2675,7 +2675,21 @@ export function makeExpresswayVehicle(THREE,type='sportsCar'){
  }
  const tailLamps=new THREE.MeshStandardMaterial({color:0xff3028,emissive:0xee1308,emissiveIntensity:.9,roughness:.28});
  // Instanced tires and machined hubs add exterior detail without extra wheel draw calls.
- const tireGeo=new THREE.CylinderGeometry(isBus?.43:.37,isBus?.43:.37,.18,12);tireGeo.rotateZ(Math.PI/2);
+ // Rounded GT tire shoulders replace the square cylinder silhouette.
+ // Keep the original outer radius, width, axle positions and instanced draw.
+ const tireGeo=isBus
+  ? new THREE.CylinderGeometry(.43,.43,.18,12)
+  : new THREE.LatheGeometry([
+   new THREE.Vector2(0,-.09),
+   new THREE.Vector2(.315,-.09),
+   new THREE.Vector2(.354,-.076),
+   new THREE.Vector2(.37,-.045),
+   new THREE.Vector2(.37,.045),
+   new THREE.Vector2(.354,.076),
+   new THREE.Vector2(.315,.09),
+   new THREE.Vector2(0,.09)
+  ],12);
+ tireGeo.rotateZ(Math.PI/2);
  const hubGeo=new THREE.CylinderGeometry(isBus?.26:.22,isBus?.26:.22,.025,12);hubGeo.rotateZ(Math.PI/2);
  const hubMetal=isBus?makeBusStampedSteelWheel(THREE):makeSportsCarAlloyWheel(THREE);
 
